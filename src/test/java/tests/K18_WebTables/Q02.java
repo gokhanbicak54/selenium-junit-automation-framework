@@ -58,6 +58,7 @@ public class Q02 extends TestBase_Each {
     }
 
     public String getData(int satirNo, int sutunNo) {
+
         String dinamikXpath = "//div[@role='trow'][" + satirNo + "]/div[@role='tdata'][" + sutunNo + "]";
         WebElement istenenDataElementi = driver.findElement(By.xpath(dinamikXpath));
         return istenenDataElementi.getText();

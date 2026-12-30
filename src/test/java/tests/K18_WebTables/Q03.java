@@ -39,11 +39,11 @@ public class Q03 extends TestBase_Each {
         List<WebElement> ucuncuSutunList = driver.findElements(By.xpath("//tbody/tr/td[3]"));
         System.out.println("3. sutun: " + ReusableMethods.stringListeDondur(ucuncuSutunList));
 
-        // 9. Tabloda "First Name" i Cierra olan kisinin Salary'sini yazdirin.
+        // 9. Tabloda "First Name" i Kierra olan kisinin Salary'sini yazdirin.
         for (int i = 1; i <= satirlarList.size(); i++) {
             String satirdakiSutun = getData(i, 1);
-            if (satirdakiSutun.equalsIgnoreCase("Cierra")) {
-                System.out.println("Cierra's Salary: " + getData(i, 5));
+            if (satirdakiSutun.equalsIgnoreCase("Kierra")) {
+                System.out.println("Kierra's Salary: " + getData(i, 5));
             }
         }
 
@@ -55,6 +55,7 @@ public class Q03 extends TestBase_Each {
     }
 
     public String getData(int satirNo, int sutunNo) {
+
         String dinamikXpath = "//tbody/tr[" + satirNo + "]/td[" + sutunNo + "]";
         WebElement istenenDataElementi = driver.findElement(By.xpath(dinamikXpath));
         return istenenDataElementi.getText();

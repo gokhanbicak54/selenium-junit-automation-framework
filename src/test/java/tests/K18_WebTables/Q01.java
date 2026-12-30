@@ -50,7 +50,7 @@ public class Q01 extends TestBase_Each {
         List<WebElement> tabloBasliklariList = driver.findElements(By.xpath("//thead//th"));
         System.out.println("Tablodaki basliklar: \n" + ReusableMethods.stringListeDondur(tabloBasliklariList));
 
-        // 9. Satir ve sutunu parametre olarak alip, hucredeki bilgiyi döndüren bir method olusturun.
+        // 9. Satir ve sutunu parametre olarak alip, hucredeki bilgiyi donduren bir method olusturun.
         System.out.println("1.satir, 2.sutun: " + getData(1,2));
         System.out.println("2.satir, 3.sutun: " + getData(2,3));
         System.out.println("3.satir, 4.sutun: " + getData(3,4));

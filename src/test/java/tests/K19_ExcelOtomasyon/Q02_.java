@@ -2,7 +2,7 @@ package tests.K19_ExcelOtomasyon;
 
 import org.junit.jupiter.api.Test;
 
-public class Q02 {
+public class Q02_ {
 
     @Test
     public void test01() {

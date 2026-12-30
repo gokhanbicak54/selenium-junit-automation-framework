@@ -17,15 +17,14 @@ public class C01_ReadExcel_MapKullanimi {
     @Test
     public void test01() throws IOException {
 
-        // Gerekli ayarlamalari yapip, ulkeler excelindeki Sayfa1’e gidin
+        // Gerekli ayarlamalari yapip, ulkeler excelindeki Sayfa1’e gidin.
         String excelDosyaYolu = "src/test/java/tests/K19_ExcelOtomasyon/ulkeler.xlsx";
         FileInputStream fileInputStream = new FileInputStream(excelDosyaYolu);
         Workbook workbook = WorkbookFactory.create(fileInputStream);
         Sheet sayfa1 = workbook.getSheet("Sayfa1");
         /*
-            Eger Ingilizce ulke isimleri ve Turkce baskent isimleri ile
-            birden fazla test varsa, her seferinde for loop yapmak yerine
-            data'lara daha rahat ulasabilecegimiz bir Java objesi olan Map'e kaydedebiliriz
+            Eger Ingilizce ulke isimleri ve Turkce baskent isimleri ile birden fazla test varsa,
+            her seferinde for loop yapmak yerine data'lara daha rahat ulasabilecegimiz bir Java objesi olan Map'e kaydedebiliriz.
             Ingilizce ulke isimleri ==> key
             Turkce baskent isimleri ==> value
          */
@@ -42,15 +41,15 @@ public class C01_ReadExcel_MapKullanimi {
             ulkelerMap.put(satirdakiIngilizceUlkeIsmi, satirdakiTurkceBaskentIsmi);
         }
 
-        // Ingilizce ismi Netherlands olan ulkenin baskentinin turkce Amsterdam oldugunu test edin
+        // Ingilizce ismi Netherlands olan ulkenin baskentinin turkce Amsterdam oldugunu test edin.
         String expectedBaskentIsmi = "Amsterdam";
-        String actualBaskentIsmi = ulkelerMap.get("Netherlands");
+        String actualBaskentIsmi = ulkelerMap.get("Netherlands"); // Map'teki Netherlands key'inin value'su Amsterdam gelir
         Assertions.assertEquals(expectedBaskentIsmi, actualBaskentIsmi);
 
-        // Turkce baskent isimlerinde Ankara bulundugunu test edin
+        // Turkce baskent isimlerinde Ankara bulundugunu test edin.
         Assertions.assertTrue(ulkelerMap.containsValue("Ankara"));
 
-        // Ulkeler excel'inde ingilizce ismi Ghana olan bir ulke var mi test edin
+        // Ulkeler excel'inde ingilizce ismi Ghana olan bir ulke var mi test edin.
         Assertions.assertTrue(ulkelerMap.containsKey("Ghana"));
     }
 }

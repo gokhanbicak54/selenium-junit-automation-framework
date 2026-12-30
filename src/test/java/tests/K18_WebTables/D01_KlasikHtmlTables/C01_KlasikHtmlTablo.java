@@ -57,7 +57,7 @@ public class C01_KlasikHtmlTablo extends TestBase_Each {
 
         // 7. 3.sutunu yazdirin.
         /*
-           Web tablolarinda sutun olarak gruplama yoktur. 3.sutun diyemedigimiz icin her satirdaki 3. datayi alip sutunu olustururuz.
+           Web tablolarinda sutun olarak gruplama yoktur. 3.sutun diyemedigimiz icin her satirdaki 3.datayi alip sutunu olustururuz.
          */
 
         List<WebElement> ucuncuSutunElementleriList = driver.findElements(By.xpath("//tr[*]/td[3]"));

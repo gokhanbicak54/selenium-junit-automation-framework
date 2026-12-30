@@ -15,32 +15,32 @@ public class C01_GetScreenshotTumSayfa extends TestBase_Each {
     @Test
     public void test01() throws IOException {
 
-        // testotomasyonu anasayfaya gidin
+        // testotomasyonu anasayfaya gidin.
         driver.get("https://www.testotomasyonu.com");
 
-        // phone icin arama yapin
+        // phone icin arama yapin.
         WebElement aramaKutusu = driver.findElement(By.id("global-search"));
         aramaKutusu.sendKeys("phone" + Keys.ENTER);
 
-        // arama sonucunda urun bulunabildigini test edin
+        // Arama sonucunda urun bulunabildigini test edin.
         WebElement aramaSonucElementi = driver.findElement(By.className("product-count-text"));
         String unExpectedSonucYazisi = "0 Products Found";
         String actualSonucYazisi = aramaSonucElementi.getText();
         Assertions.assertNotEquals(unExpectedSonucYazisi, actualSonucYazisi);
 
-        // tum sayfanin screenshot'ini alin
+        // Tum sayfanin screenshot'ini alin.
         ReusableMethods.wait(1);
-        // 1.adim tss objesi olusturalim
+        // 1.adim tss objesi olusturalim.
         TakesScreenshot takesScreenshot = (TakesScreenshot) driver;
 
-        // 2.adim resmi kaydedecegimiz File'i olusturalim
+        // 2.adim resmi kaydedecegimiz File'i olusturalim.
         String dosyaYolu = "target/screenshots/tumSayfaResmi.jpeg";
         File tumSayfaResmi = new File(dosyaYolu);
 
-        // 3.adim screenshot'i alip gecici bir dosya olarak kaydedelim
+        // 3.adim screenshot'i alip gecici bir dosya olarak kaydedelim.
         File geciciDosya = takesScreenshot.getScreenshotAs(OutputType.FILE);
 
-        // 4.adim gecici dosyayi asil dosyaya kopyalayalim
+        // 4.adim gecici dosyayi asil dosyaya kopyalayalim.
         FileUtils.copyFile(geciciDosya, tumSayfaResmi);
     }
 }

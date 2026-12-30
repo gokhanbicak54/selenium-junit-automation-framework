@@ -17,46 +17,44 @@ public class C03_WebElementScreenShot extends TestBase_Each {
     @Test
     public void test01() throws IOException {
 
-        // Testotomasyonu anasayfaya gidelim
+        // Testotomasyonu anasayfaya gidelim.
         driver.get("https://www.testotomasyonu.com");
 
-        // Account linkine tiklayin
+        // Account linkine tiklayin.
         driver.findElement(By.xpath("(//span[.='Account'])[1]"))
                 .click();
 
-        // Kullanici adi olarak wise@gmail.com girin
+        // Kullanici adi olarak wise@gmail.com girin.
         WebElement emailKutusu = driver.findElement(By.id("email"));
         emailKutusu.sendKeys("wise@gmail.com");
 
-        // password olarak 12345 girin
+        // password olarak 12345 girin.
         WebElement passwordKutusu = driver.findElement(By.id("password"));
         passwordKutusu.sendKeys("12345");
 
-        // sign in butonuna basarak sisteme giris yapin
+        // sign in butonuna basarak sisteme giris yapin.
         driver.findElement(By.id("submitlogin"))
                 .click();
 
-        // giris yapilabildigini test etmek icin Logout butonunun gorunur oldugunu test edin
+        // Giris yapilabildigini test etmek icin Logout butonunun gorunur oldugunu test edin.
         WebElement logoutButonu = driver.findElement(By.xpath("//span[.='Logout']"));
         Assertions.assertTrue(logoutButonu.isDisplayed());
 
-        // Logout butonunun fotografini cekin
+        // Logout butonunun fotografini cekin.
         ReusableMethods.wait(1);
 
-        // 1.adim screenshot alacagimiz webelementi locate edip kaydedelim
-        //        biz yukarda Logout butonunu locate ettik
-
-        // 2.adim resmi kaydedecegimiz File'i olusturalim
+        // 1.adim screenshot alacagimiz webelementi locate edip kaydedelim. Biz yukarida Logout butonunu locate ettik.
+        // 2.adim resmi kaydedecegimiz File'i olusturalim.
         String dosyaYolu = "target/screenshots/webElementResmi.jpeg";
         File webElementResim = new File(dosyaYolu);
 
-        // 3.adim webElement'i kullanarak screenshot'i alip gecici bir dosya olarak kaydedelim
+        // 3.adim webElement'i kullanarak screenshot'i alip gecici bir dosya olarak kaydedelim.
         File geciciDosya = logoutButonu.getScreenshotAs(OutputType.FILE);
 
-        // 4.adim gecici dosyayi asil dosyaya kopyalayalim
+        // 4.adim gecici dosyayi asil dosyaya kopyalayalim.
         FileUtils.copyFile(geciciDosya, webElementResim);
 
-        // logout butonuna basarak sistemden cikis yapin
+        // Logout butonuna basarak sistemden cikis yapin.
         logoutButonu.click();
     }
 }

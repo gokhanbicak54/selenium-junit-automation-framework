@@ -37,11 +37,11 @@ public class ReusableMethods {
     public static void titleIleWindowGecisYap(WebDriver driver, String hedefWindowunTitle) {
 
         // Acik olan tum window'larin whd'lerini alip kaydedelim.
-        Set<String> acikWindowlarinWhdleri = driver.getWindowHandles(); //   [E7DF36DB6F21C9F3FACD1171BE7A52E1, 0FD94DE1BF431FA11ECEFA6FF529A3CE]
+        Set<String> acikWindowlarinWhdleri = driver.getWindowHandles(); // [E7DF36DB6F21C9F3FACD1171BE7A52E1, 0FD94DE1BF431FA11ECEFA6FF529A3CE]
 
         for (String eachWhd : acikWindowlarinWhdleri) {
             driver.switchTo().window(eachWhd);
-            // gectigimiz window'un title'ini alip gecmek istedigimiz window'un title'ina esit mi diye kontrol edelim.
+            // Gectigimiz window'un title'ini alip gecmek istedigimiz window'un title'ina esit mi diye kontrol edelim.
             if (driver.getTitle().equals(hedefWindowunTitle)) {
                 // actual title, hedef title'a esit ise dogru yerdeyiz demektir, orada kalalim.
                 break;
@@ -66,17 +66,17 @@ public class ReusableMethods {
 
     public static void tumSayfaResimCek(WebDriver driver) {
 
-        // 1.adim tss objesi olusturalim
+        // 1.adim tss objesi olusturalim.
         TakesScreenshot takesScreenshot = (TakesScreenshot) driver;
 
-        // 2.adim resmi kaydedecegimiz File'i olusturalim
+        // 2.adim resmi kaydedecegimiz File'i olusturalim.
         String dosyaYolu = "target/screenshots/tumSayfaResmi.jpeg";
         File tumSayfaResmi = new File(dosyaYolu);
 
-        // 3.adim screenshot'i alip gecici bir dosya olarak kaydedelim
+        // 3.adim screenshot'i alip gecici bir dosya olarak kaydedelim.
         File geciciDosya = takesScreenshot.getScreenshotAs(OutputType.FILE);
 
-        // 4.adim gecici dosyayi asil dosyaya kopyalayalim
+        // 4.adim gecici dosyayi asil dosyaya kopyalayalim.
         try {
             FileUtils.copyFile(geciciDosya, tumSayfaResmi);
         } catch (IOException e) {
@@ -86,17 +86,17 @@ public class ReusableMethods {
 
     public static void tumSayfaResimCek(WebDriver driver, String raporIsmi) {
 
-        // 1.adim tss objesi olusturalim
+        // 1.adim tss objesi olusturalim.
         TakesScreenshot takesScreenshot = (TakesScreenshot) driver;
 
-        // 2.adim resmi kaydedecegimiz File'i olusturalim
+        // 2.adim resmi kaydedecegimiz File'i olusturalim.
         String dosyaYolu = "target/screenshots/" +  raporIsmi +  ".jpeg";
         File tumSayfaResmi = new File(dosyaYolu);
 
-        // 3.adim screenshot'i alip gecici bir dosya olarak kaydedelim
+        // 3.adim screenshot'i alip gecici bir dosya olarak kaydedelim.
         File geciciDosya = takesScreenshot.getScreenshotAs(OutputType.FILE);
 
-        // 4.adim gecici dosyayi asil dosyaya kopyalayalim
+        // 4.adim gecici dosyayi asil dosyaya kopyalayalim.
         try {
             FileUtils.copyFile(geciciDosya, tumSayfaResmi);
         } catch (IOException e) {
@@ -110,17 +110,17 @@ public class ReusableMethods {
         DateTimeFormatter format = DateTimeFormatter.ofPattern("_yyMMdd_HHmmss");
         String tarihEtiketi = localDateTime.format(format); // _241219_080623
 
-        // 1.adim tss objesi olusturalim
+        // 1.adim tss objesi olusturalim.
         TakesScreenshot takesScreenshot = (TakesScreenshot) driver;
 
-        // 2.adim resmi kaydedecegimiz File'i olusturalim
+        // 2.adim resmi kaydedecegimiz File'i olusturalim.
         String dosyaYolu = "target/screenshots/tumSayfaResmi"+tarihEtiketi+".jpeg";
         File tumSayfaResmi = new File(dosyaYolu);
 
-        // 3.adim screenshot'i alip gecici bir dosya olarak kaydedelim
+        // 3.adim screenshot'i alip gecici bir dosya olarak kaydedelim.
         File geciciDosya = takesScreenshot.getScreenshotAs(OutputType.FILE);
 
-        // 4.adim gecici dosyayi asil dosyaya kopyalayalim
+        // 4.adim gecici dosyayi asil dosyaya kopyalayalim.
         try {
             FileUtils.copyFile(geciciDosya, tumSayfaResmi);
         } catch (IOException e) {
@@ -134,17 +134,17 @@ public class ReusableMethods {
         DateTimeFormatter format = DateTimeFormatter.ofPattern("_yyMMdd_HHmmss");
         String tarihEtiketi = localDateTime.format(format); // _241219_080623
 
-        // 1.adim tss objesi olusturalim
+        // 1.adim tss objesi olusturalim.
         TakesScreenshot takesScreenshot = (TakesScreenshot) driver;
 
-        // 2.adim resmi kaydedecegimiz File'i olusturalim
-        String dosyaYolu = "target/screenshots/" + raporIsmi+tarihEtiketi + ".jpeg";
+        // 2.adim resmi kaydedecegimiz File'i olusturalim.
+        String dosyaYolu = "target/screenshots/" + raporIsmi + tarihEtiketi + ".jpeg";
         File tumSayfaResmi = new File(dosyaYolu);
 
-        // 3.adim screenshot'i alip gecici bir dosya olarak kaydedelim
+        // 3.adim screenshot'i alip gecici bir dosya olarak kaydedelim.
         File geciciDosya = takesScreenshot.getScreenshotAs(OutputType.FILE);
 
-        // 4.adim gecici dosyayi asil dosyaya kopyalayalim
+        // 4.adim gecici dosyayi asil dosyaya kopyalayalim.
         try {
             FileUtils.copyFile(geciciDosya, tumSayfaResmi);
         } catch (IOException e) {
@@ -154,17 +154,15 @@ public class ReusableMethods {
 
     public static void webElementResimCek(WebElement webElement) {
 
-        // 1.adim screenshot alacagimiz webelementi locate edip kaydedelim
-        //        biz parametre olarak gonderiyoruz
-
-        // 2.adim resmi kaydedecegimiz File'i olusturalim
+        // 1.adim screenshot alacagimiz webelementi locate edip kaydedelim. Biz parametre olarak gonderiyoruz.
+        // 2.adim resmi kaydedecegimiz File'i olusturalim.
         String dosyaYolu = "target/screenshots/webElementResmi.jpeg";
         File webElementResim = new File(dosyaYolu);
 
-        // 3.adim webElement'i kullanarak screenshot'i alip gecici bir dosya olarak kaydedelim
+        // 3.adim webElement'i kullanarak screenshot'i alip gecici bir dosya olarak kaydedelim.
         File geciciDosya = webElement.getScreenshotAs(OutputType.FILE);
 
-        // 4.adim gecici dosyayi asil dosyaya kopyalayalim
+        // 4.adim gecici dosyayi asil dosyaya kopyalayalim.
         try {
             FileUtils.copyFile(geciciDosya, webElementResim);
         } catch (IOException e) {
@@ -174,17 +172,15 @@ public class ReusableMethods {
 
     public static void webElementResimCek(WebElement webElement, String raporIsmi) {
 
-        // 1.adim screenshot alacagimiz webelementi locate edip kaydedelim
-        //        biz parametre olarak gonderiyoruz
-
-        // 2.adim resmi kaydedecegimiz File'i olusturalim
+        // 1.adim screenshot alacagimiz webelementi locate edip kaydedelim. Biz parametre olarak gonderiyoruz.
+        // 2.adim resmi kaydedecegimiz File'i olusturalim.
         String dosyaYolu = "target/screenshots/" + raporIsmi + ".jpeg";
         File webElementResim = new File(dosyaYolu);
 
-        // 3.adim webElement'i kullanarak screenshot'i alip gecici bir dosya olarak kaydedelim
+        // 3.adim webElement'i kullanarak screenshot'i alip gecici bir dosya olarak kaydedelim.
         File geciciDosya = webElement.getScreenshotAs(OutputType.FILE);
 
-        // 4.adim gecici dosyayi asil dosyaya kopyalayalim
+        // 4.adim gecici dosyayi asil dosyaya kopyalayalim.
         try {
             FileUtils.copyFile(geciciDosya, webElementResim);
         } catch (IOException e) {
@@ -198,17 +194,15 @@ public class ReusableMethods {
         DateTimeFormatter format = DateTimeFormatter.ofPattern("_yyMMdd_HHmmss");
         String tarihEtiketi = localDateTime.format(format); // _241219_080623
 
-        // 1.adim screenshot alacagimiz webelementi locate edip kaydedelim
-        //        biz parametre olarak gonderiyoruz
-
-        // 2.adim resmi kaydedecegimiz File'i olusturalim
+        // 1.adim screenshot alacagimiz webelementi locate edip kaydedelim. Biz parametre olarak gonderiyoruz.
+        // 2.adim resmi kaydedecegimiz File'i olusturalim.
         String dosyaYolu = "target/screenshots/webElementResmi" + tarihEtiketi + ".jpeg";
         File webElementResim = new File(dosyaYolu);
 
-        // 3.adim webElement'i kullanarak screenshot'i alip gecici bir dosya olarak kaydedelim
+        // 3.adim webElement'i kullanarak screenshot'i alip gecici bir dosya olarak kaydedelim.
         File geciciDosya = webElement.getScreenshotAs(OutputType.FILE);
 
-        // 4.adim gecici dosyayi asil dosyaya kopyalayalim
+        // 4.adim gecici dosyayi asil dosyaya kopyalayalim.
         try {
             FileUtils.copyFile(geciciDosya, webElementResim);
         } catch (IOException e) {
@@ -222,17 +216,15 @@ public class ReusableMethods {
         DateTimeFormatter format = DateTimeFormatter.ofPattern("_yyMMdd_HHmmss");
         String tarihEtiketi = localDateTime.format(format); // _241219_080623
 
-        // 1.adim screenshot alacagimiz webelementi locate edip kaydedelim
-        //        biz parametre olarak gonderiyoruz
-
-        // 2.adim resmi kaydedecegimiz File'i olusturalim
+        // 1.adim screenshot alacagimiz webelementi locate edip kaydedelim. Biz parametre olarak gonderiyoruz.
+        // 2.adim resmi kaydedecegimiz File'i olusturalim.
         String dosyaYolu = "target/screenshots/" + raporIsmi + tarihEtiketi + ".jpeg";
         File webElementResim = new File(dosyaYolu);
 
-        // 3.adim webElement'i kullanarak screenshot'i alip gecici bir dosya olarak kaydedelim
+        // 3.adim webElement'i kullanarak screenshot'i alip gecici bir dosya olarak kaydedelim.
         File geciciDosya = webElement.getScreenshotAs(OutputType.FILE);
 
-        // 4.adim gecici dosyayi asil dosyaya kopyalayalim
+        // 4.adim gecici dosyayi asil dosyaya kopyalayalim.
         try {
             FileUtils.copyFile(geciciDosya, webElementResim);
         } catch (IOException e) {
